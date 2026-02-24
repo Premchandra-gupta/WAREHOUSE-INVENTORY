@@ -1,0 +1,168 @@
+================================================================================
+  WAREHOUSE INVENTORY OPTIMIZATION SYSTEM - DEMO
+================================================================================
+
+[1] ADDING PRODUCTS...
+Product added successfully!
+Product added successfully!
+Product added successfully!
+Product added successfully!
+Product added successfully!
+Product added successfully!
+Product added successfully!
+Product added successfully!
+
+[2] DISPLAYING ALL PRODUCTS...
+
+====================================================================================================
+INVENTORY LIST
+====================================================================================================
+ID: P001 | Name: Laptop | Stock: 50 | Price: $999.99 | Sales: 0 | Section: A1
+ID: P002 | Name: Mouse | Stock: 200 | Price: $29.99 | Sales: 0 | Section: A2
+ID: P003 | Name: Keyboard | Stock: 150 | Price: $79.99 | Sales: 0 | Section: B1
+ID: P004 | Name: Monitor | Stock: 75 | Price: $299.99 | Sales: 0 | Section: B2
+ID: P005 | Name: Headphones | Stock: 5 | Price: $149.99 | Sales: 0 | Section: C1
+ID: P006 | Name: Webcam | Stock: 8 | Price: $89.99 | Sales: 0 | Section: A1
+ID: P007 | Name: USB Cable | Stock: 300 | Price: $9.99 | Sales: 0 | Section: A2
+ID: P008 | Name: Desk Lamp | Stock: 120 | Price: $39.99 | Sales: 0 | Section: B1
+====================================================================================================
+
+[3] SEARCHING BY ID (P001)...
+Found: ID: P001 | Name: Laptop | Stock: 50 | Price: $999.99 | Sales: 0 | Section: A1
+
+[4] SEARCHING BY NAME (Mouse)...
+ID: P002 | Name: Mouse | Stock: 200 | Price: $29.99 | Sales: 0 | Section: A2
+
+[5] BINARY SEARCH BY STOCK (150)...
+Found: ID: P003 | Name: Keyboard | Stock: 150 | Price: $79.99 | Sales: 0 | Section: B1
+
+[6] RANGE STOCK QUERY [0-3]...
+Total stock in range [0-3]: 475
+
+[7] OPTIMIZING STORAGE ALLOCATION...
+
+================================================================================
+GREEDY STORAGE ALLOCATION
+================================================================================
+Allocated USB Cable (Stock: 300) to Section C1
+Allocated Mouse (Stock: 200) to Section C1
+Allocated Keyboard (Stock: 150) to Section C1
+Allocated Desk Lamp (Stock: 120) to Section C1
+Allocated Monitor (Stock: 75) to Section C1
+Allocated Laptop (Stock: 50) to Section C1
+Allocated Webcam (Stock: 8) to Section C1
+Allocated Headphones (Stock: 5) to Section C1
+
+Section Status:
+Section: C1 | Capacity: 1500 | Load: 908 | Available: 592
+Section: B1 | Capacity: 1200 | Load: 0 | Available: 1200
+Section: A1 | Capacity: 1000 | Load: 0 | Available: 1000
+Section: A2 | Capacity: 800 | Load: 0 | Available: 800
+Section: B2 | Capacity: 600 | Load: 0 | Available: 600
+================================================================================
+
+[8] FINDING SHORTEST PATH...
+
+================================================================================
+SHORTEST PICKING PATH (Dijkstra's Algorithm)
+================================================================================
+From: A1 To: C1
+Path: A1 -> B1 -> C1
+Total Distance: 18 meters
+================================================================================
+
+[9] PROCESSING ORDERS...
+
+================================================================================
+PROCESSING ORDER: ORD001
+================================================================================
+Fulfilled: Laptop x5
+Fulfilled: Mouse x10
+
+Order ORD001 completed successfully!
+================================================================================
+
+================================================================================
+PROCESSING ORDER: ORD002
+================================================================================
+Fulfilled: USB Cable x50
+Fulfilled: Keyboard x20
+
+Order ORD002 completed successfully!
+================================================================================
+
+================================================================================
+PROCESSING ORDER: ORD003
+================================================================================
+Fulfilled: Mouse x30
+
+Order ORD003 completed successfully!
+================================================================================
+
+[10] DISPLAYING BEST SELLERS...
+
+================================================================================
+TOP 5 BEST-SELLING PRODUCTS
+================================================================================
+1. USB Cable - Sales: 50 units
+2. Mouse - Sales: 40 units
+3. Keyboard - Sales: 20 units
+4. Laptop - Sales: 5 units
+================================================================================
+
+[11] LOW STOCK ALERT...
+
+================================================================================
+LOW STOCK ALERT (Stock < 10)
+================================================================================
+? Headphones - Only 5 units left!
+? Webcam - Only 8 units left!
+================================================================================
+
+[12] UPDATING STOCK...
+Stock updated successfully!
+Updated: ID: P005 | Name: Headphones | Stock: 50 | Price: $149.99 | Sales: 0 | Section: C1
+
+[13] PERFORMANCE ANALYSIS...
+
+================================================================================
+TIME & SPACE COMPLEXITY ANALYSIS
+================================================================================
+
+1. INVENTORY OPERATIONS:
+   - Add Product: O(1) time, O(1) space [HashMap insertion]
+   - Remove Product: O(1) time, O(1) space [HashMap deletion]
+   - Search by ID: O(1) time, O(1) space [HashMap lookup]
+   - Search by Name: O(n) time, O(1) space [Linear scan]
+   - Update Stock: O(1) time, O(1) space [Direct access]
+
+2. OPTIMIZATION FEATURES:
+   - Binary Search: O(log n) time, O(1) space [Sorted array search]
+   - Segment Tree Build: O(n) time, O(n) space [Tree construction]
+   - Segment Tree Query: O(log n) time, O(1) space [Range query]
+   - Segment Tree Update: O(log n) time, O(1) space [Point update]
+   - Greedy Allocation: O(n log n) time, O(n) space [Sorting + allocation]
+   - Dijkstra's Algorithm: O((V + E) log V) time, O(V) space [Shortest path]
+
+3. ADVANCED FEATURES:
+   - Low Stock Alert: O(n) time, O(k) space [k = low stock items]
+   - Best-Seller Tracking: O(log n) time, O(n) space [PriorityQueue operations]
+   - Order Processing: O(m) time, O(m) space [m = items in order]
+
+4. FILE OPERATIONS:
+   - Save Inventory: O(n) time, O(1) space [Write all products]
+   - Load Inventory: O(n) time, O(n) space [Read all products]
+
+5. OVERALL SPACE COMPLEXITY:
+   - Total: O(n) where n = number of products
+   - HashMap: O(n), Segment Tree: O(n), PriorityQueue: O(n)
+================================================================================
+
+
+[14] SAVING INVENTORY TO FILE...
+Error saving inventory: data\inventory.txt (The system cannot find the path specified)
+Inventory saved successfully!
+
+================================================================================
+  DEMO COMPLETED SUCCESSFULLY!
+================================================================================
