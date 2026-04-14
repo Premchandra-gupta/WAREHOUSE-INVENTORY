@@ -8,6 +8,7 @@ public class FileHandler {
     private static final String FILE_PATH = "data/inventory.txt";
 
     public static void saveInventory(List<Product> products) {
+        new File(FILE_PATH).getParentFile().mkdirs();
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_PATH))) {
             for (Product product : products) {
                 writer.write(product.toFileString());

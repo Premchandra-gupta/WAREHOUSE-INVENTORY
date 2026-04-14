@@ -1,0 +1,14 @@
+# Java compiled files
+*.class
+
+# Data files
+data/
+
+# Node modules
+node_modules/
+
+# React build
+warehouse-frontend/build/
+
+# Environment files
+.env
